@@ -1,3 +1,3 @@
 export declare class FileGeneratedService {
-    getData(): Promise<any>;
+    getShapedProducts(view?: string): Promise<any[]>;
 }

@@ -8,6 +8,9 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
+var __param = (this && this.__param) || function (paramIndex, decorator) {
+    return function (target, key) { decorator(target, key, paramIndex); }
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FileGeneratedController = void 0;
 const common_1 = require("@nestjs/common");
@@ -17,17 +20,18 @@ let FileGeneratedController = class FileGeneratedController {
     constructor(fileGeneratedService) {
         this.fileGeneratedService = fileGeneratedService;
     }
-    async findAll() {
-        return this.fileGeneratedService.getData();
+    getFileGenerated(view) {
+        return this.fileGeneratedService.getShapedProducts(view);
     }
 };
 exports.FileGeneratedController = FileGeneratedController;
 __decorate([
     (0, common_1.Get)(),
+    __param(0, (0, common_1.Query)('view')),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
-    __metadata("design:returntype", Promise)
-], FileGeneratedController.prototype, "findAll", null);
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], FileGeneratedController.prototype, "getFileGenerated", null);
 exports.FileGeneratedController = FileGeneratedController = __decorate([
     (0, common_1.Controller)('file-generated'),
     __metadata("design:paramtypes", [file_generated_service_1.FileGeneratedService])
