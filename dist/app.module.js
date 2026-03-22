@@ -14,12 +14,13 @@ const demo_module_1 = require("./demo/demo.module");
 const service_generated_controller_1 = require("./service-generated/service-generated.controller");
 const service_generated_service_1 = require("./service-generated/service-generated.service");
 const file_generated_module_1 = require("./file-generated/file-generated.module");
+const stream_generated_module_1 = require("./stream-generated/stream-generated.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
 exports.AppModule = AppModule = __decorate([
     (0, common_1.Module)({
-        imports: [demo_module_1.DemoModule, file_generated_module_1.FileGeneratedModule],
+        imports: [demo_module_1.DemoModule, file_generated_module_1.FileGeneratedModule, stream_generated_module_1.StreamGeneratedModule],
         controllers: [app_controller_1.AppController, service_generated_controller_1.ServiceGeneratedController],
         providers: [app_service_1.AppService, service_generated_service_1.ServiceGeneratedService],
     })
